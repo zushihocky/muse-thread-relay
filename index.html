@@ -13,8 +13,8 @@
 </head>
 <body>
 <div class="box">
-  <div class="head">Museのチャットへ移動</div>
-  <p id="msg">下のボタンをタップするとチャットが開きます。</p>
+  <div class="head">Museのチャットへ移動中…</div>
+  <p id="msg">自動で開かない場合は、下のボタンをタップしてください。</p>
   <p><a id="link" href="#">チャットを開く</a></p>
 </div>
 <script>
@@ -28,6 +28,7 @@
     }
     var url = 'hatch://thread/' + t.toLowerCase();
     document.getElementById('link').href = url;
+    setTimeout(function () { location.href = url; }, 600);
   })();
 </script>
 </body>
