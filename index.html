@@ -8,13 +8,13 @@
   body { background:#fff; color:#000; font-family:sans-serif; margin:0; padding:24px; }
   .box { border:3px solid #0a1f44; border-radius:12px; padding:16px; max-width:480px; margin:40px auto; }
   .head { background:#0a1f44; color:#fff; font-weight:700; padding:10px; border-radius:8px; }
-  a { color:#0a1f44; font-weight:700; }
+  #link { display:block; background:#ffe600; color:#000; font-weight:700; font-size:20px; text-align:center; padding:18px; border:3px solid #000; border-radius:10px; text-decoration:none; }
 </style>
 </head>
 <body>
 <div class="box">
   <div class="head">Museのチャットへ移動中…</div>
-  <p id="msg">自動で開かない場合は、下のリンクをタップしてください。</p>
+  <p id="msg">自動で開かない場合は、下のボタンをタップしてください。</p>
   <p><a id="link" href="#">チャットを開く</a></p>
 </div>
 <script>
@@ -28,7 +28,15 @@
     }
     var url = 'hatch://thread/' + t.toLowerCase();
     document.getElementById('link').href = url;
-    setTimeout(function () { location.href = url; }, 600);
+    function jump() { location.href = url; }
+    setTimeout(jump, 300);
+    setTimeout(function () {
+      var f = document.createElement('iframe');
+      f.style.display = 'none';
+      f.src = url;
+      document.body.appendChild(f);
+    }, 900);
+    setTimeout(jump, 1600);
   })();
 </script>
 </body>
