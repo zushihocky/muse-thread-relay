@@ -30,7 +30,7 @@
     document.getElementById('link').href = url;
     var manual = new URLSearchParams(location.search).get('manual');
     if (!manual) {
-      setTimeout(function () { location.href = url; }, 2500);
+      setTimeout(function () { document.getElementById('link').click(); }, 800);
     }
   })();
 </script>
