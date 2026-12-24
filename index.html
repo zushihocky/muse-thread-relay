@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse thread relay</title>
+<style>
+  body { background:#fff; color:#000; font-family:sans-serif; margin:0; padding:24px; }
+  .box { border:3px solid #0a1f44; border-radius:12px; padding:16px; max-width:480px; margin:40px auto; }
+  .head { background:#0a1f44; color:#fff; font-weight:700; padding:10px; border-radius:8px; }
+  a { color:#0a1f44; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="head">Museのチャットへ移動中…</div>
+  <p id="msg">自動で開かない場合は、下のリンクをタップしてください。</p>
+  <p><a id="link" href="#">チャットを開く</a></p>
+</div>
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('t') || '';
+    var uuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+    if (!uuid.test(t)) {
+      document.getElementById('msg').textContent = 'リンクが正しくありません。';
+      document.getElementById('link').remove();
+      return;
+    }
+    var url = 'hatch://thread/' + t.toLowerCase();
+    document.getElementById('link').href = url;
+    setTimeout(function () { location.href = url; }, 600);
+  })();
+</script>
+</body>
+</html>
