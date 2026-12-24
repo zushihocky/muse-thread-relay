@@ -28,15 +28,10 @@
     }
     var url = 'hatch://thread/' + t.toLowerCase();
     document.getElementById('link').href = url;
-    function jump() { location.href = url; }
-    setTimeout(jump, 300);
-    setTimeout(function () {
-      var f = document.createElement('iframe');
-      f.style.display = 'none';
-      f.src = url;
-      document.body.appendChild(f);
-    }, 900);
-    setTimeout(jump, 1600);
+    var manual = new URLSearchParams(location.search).get('manual');
+    if (!manual) {
+      setTimeout(function () { location.href = url; }, 2500);
+    }
   })();
 </script>
 </body>
